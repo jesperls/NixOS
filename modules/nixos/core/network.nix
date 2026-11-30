@@ -30,16 +30,5 @@ in
     };
   };
 
-  services.openssh = {
-    startWhenNeeded = true;
-    openFirewall = true;
-    settings = {
-      KbdInteractiveAuthentication = false;
-      PubkeyAuthentication = true;
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-    };
-  };
-
   systemd.services.NetworkManager-wait-online.enable = lib.mkDefault false;
 }
