@@ -81,7 +81,7 @@
           pkgs = nixpkgs.legacyPackages.${system}.extend overlays;
         in
         {
-          inherit (pkgs) pangu ttf-phosphor-icons;
+          inherit (pkgs) pangu ttf-phosphor-icons nix-add;
         }
       );
 

@@ -35,6 +35,7 @@
     imv
     umu-launcher
     protonplus
+    (limo.override { withUnrar = true; })
     wowup-cf
     evtest
     dbeaver-bin
@@ -44,7 +45,6 @@
     pear-desktop
     phoronix-test-suite
     zed-editor
-    antigravity-cli
     herdr-desktop
     nvme-cli
     wget

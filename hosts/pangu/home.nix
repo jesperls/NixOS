@@ -30,8 +30,8 @@
         inputAutoloadingUsesFallback = false;
       };
       EffectsPipelines = {
-        processAllOutputs = false;
-        processAllInputs = false;
+        processAllOutputs = true;
+        processAllInputs = true;
       };
       StreamOutputs.useDefaultOutputDevice = true;
       StreamInputs.useDefaultInputDevice = true;
@@ -52,6 +52,8 @@
   programs.battlenet = {
     prefix = "${config.home.homeDirectory}/Games/battlenet";
   };
+
+  xdg.mimeApps.defaultApplications."x-scheme-handler/nxm" = "limo.desktop";
 
   home.stateVersion = "26.05";
 

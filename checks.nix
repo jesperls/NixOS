@@ -52,6 +52,11 @@ lib.mapAttrs' (
         touch "$out"
       '';
 
+  nix-add = pkgs.runCommand "nix-add-check" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    python3 ${./tests/test_nix_add.py} ${lib.getExe (pkgs.callPackage ./pkgs/nix-add { })}
+    touch "$out"
+  '';
+
   pufferpanel-lazymc-bridge =
     pkgs.runCommand "pufferpanel-lazymc-bridge-check"
       {

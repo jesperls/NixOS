@@ -17,7 +17,8 @@ realtime audio group membership when PipeWire is enabled. The
 [desktop bundle](../modules/nixos/desktop/bundle.nix) adds the graphical stack.
 Home Manager has corresponding [base](../modules/home-manager/bundle.nix) and
 [desktop](../modules/home-manager/desktop/bundle.nix) bundles, including GitHub
-CLI Git credential integration. Features needed
+CLI Git credential integration and the `add` (`nix-add`) Antigravity-backed
+system integration CLI. Features needed
 by only some hosts are explicit imports in those hosts.
 
 Put reusable behaviour in `modules/nixos` or `modules/home-manager`. A short
@@ -81,7 +82,8 @@ Run `nix fmt -- --ci` and `nix flake check` before considering a change ready.
 For desktop changes, also build `.#checks.x86_64-linux.pangu-system` explicitly.
 [checks.nix](../checks.nix) defines both system builds, monitor-generation and
 generated-Lua checks, Pangu's upstream Lua check, backup rotation, Flatpak
-font-cache invalidation, and the PufferPanel `lazymc` bridge check.
+font-cache invalidation, the `nix-add` CLI check, and the PufferPanel `lazymc`
+bridge check.
 
 The Pangu flake owns the shell tests and runtime-command check. Building Pangu
 runs its JavaScript and Python tests, checks shell scripts and

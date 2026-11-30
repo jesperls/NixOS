@@ -50,4 +50,4 @@ nix build --no-link .#checks.x86_64-linux.pangu-system
 Use `--no-link` on ad-hoc `nix build` invocations so `result*` symlinks do not clutter the worktree.
 `nix flake check` evaluates and builds both host systems, Hyprland/Lua contracts, and backup/font-cache checks; the Pangu input gates on JS/Python tests, shader compilation, and `qmllint`.
 
-Building is not switching. Never run `snis`, `snus`, `snub`, or `nixos-rebuild switch` — activation is the user's call. Do not commit or push unless asked.
+Building is not switching. Never run `snis`, `snus`, `snub`, or `nixos-rebuild switch` — activation is the user's call (except when explicitly invoked through the `add` CLI with apply mode enabled, or when the user directly asks to switch). Do not commit or push unless asked.
