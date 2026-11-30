@@ -9,8 +9,17 @@
     fsType = "ext4";
   };
 
-  fileSystems."/boot" = {
+  fileSystems."/efi" = {
     device = "/dev/disk/by-label/SYSTEM_DRV";
+    fsType = "vfat";
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-label/XBOOTLDR";
     fsType = "vfat";
     options = [
       "fmask=0077"

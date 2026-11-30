@@ -10,6 +10,10 @@
     inputs.x1e-nixos-config.nixosModules.x1e
 
     ./hardware-configuration.nix
+    ./audio.nix
+    ./fex.nix
+    ./firmware.nix
+    ./hardware.nix
     ./monitors.nix
 
     ../../modules/nixos/bundle.nix
@@ -23,15 +27,19 @@
   boot.kernelPackages = pkgs.linuxPackages_latest; # Resolves duplicate mkDefault from core/boot.nix and x1e80100.nix.
   boot.loader = {
     timeout = 5;
-    systemd-boot.editor = true;
+    efi.efiSysMountPoint = "/efi";
+    systemd-boot = {
+      editor = true;
+      xbootldrMountPoint = "/boot";
+    };
   };
 
   mySystem = {
     system = {
       hostName = "fuxi";
       regionalLocale = "sv_SE.UTF-8";
+      autoLogin = true;
       passwordlessSudo = true;
-      keepGenerations = 2; # Windows SYSTEM_DRV EFI partition is small
     };
 
     network.hosts = {
@@ -52,10 +60,13 @@
     };
 
     theme.preset = "deep-space";
+    desktop.input.numlockByDefault = false;
     performance.transparentHugepages = "madvise";
     performance.zram.memoryPercent = 50;
   };
 
+  services.flatpak.enable = true;
+  services.logind.settings.Login.HandlePowerKey = "suspend";
   services.openssh.enable = true;
 
   users.users.${config.mySystem.user.username}.openssh.authorizedKeys.keys = [

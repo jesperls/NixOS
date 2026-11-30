@@ -3,9 +3,11 @@
 {
   home.packages = with pkgs; [
     nixd
+    zed-editor
     uv
     nodejs
     gcc
+    openjdk25
     ncdu
     _7zz
     parted
@@ -15,6 +17,14 @@
     pwvucontrol
     qpwgraph
     overskride
+    audacity
+    obsidian
+    gnome-text-editor
+    gimp
+    prismlauncher
+    qbittorrent
+    moonlight-qt
+    pear-desktop
     papers
     imv
     evtest
