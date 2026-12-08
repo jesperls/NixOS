@@ -17,14 +17,12 @@
   mySystem = {
     system = {
       hostName = "gonggong";
-      regionalLocale = "sv_SE.UTF-8";
       passwordlessSudo = true;
     };
 
     network.allowedTCPPorts = [
       80
       443
-      8080
       5657
       25565
     ];

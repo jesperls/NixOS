@@ -1,8 +1,10 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
-  # Override x1e-nixos-config's 6.19 qcom_iris blacklist; V4L2 decode is stable on 7.3.x.
-  boot.blacklistedKernelModules = lib.mkForce [ ];
+  # Override x1e-nixos-config's 6.19 qcom_iris blacklist without wiping nftables's ip_tables blacklist.
+  boot.blacklistedKernelModules = lib.mkForce (
+    lib.optional config.networking.nftables.enable "ip_tables"
+  );
 
   services.udev.extraRules = ''
     # Prevent accidental wakes from touchpad and PCIe root ports while keeping lid/power/keyboard wake.

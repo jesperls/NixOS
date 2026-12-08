@@ -1,7 +1,8 @@
 # nixos-config
 
-NixOS and Home Manager for **pangu**, an AMD/NVIDIA desktop, and
-**gonggong**, a headless server. Pangu also names the desktop's Quickshell shell.
+NixOS and Home Manager for **pangu** (AMD/NVIDIA desktop), **fuxi** (Lenovo Yoga
+Slim 7x Snapdragon X Elite `aarch64-linux` laptop), and **gonggong** (headless
+Intel server). Pangu also names the desktop's Quickshell shell.
 
 ## Use
 
@@ -9,12 +10,13 @@ Run these from the checkout:
 
 ```sh
 nix flake check
-nix build .#checks.x86_64-linux.pangu-system
+nix build --no-link .#checks.x86_64-linux.pangu-system
 ```
 
-The first command evaluates and builds all checks, including both hosts. The
-second builds just the desktop system. Neither activates it. For evaluation
-without builds, use `nix flake check --no-build`.
+The first command evaluates and builds all checks for the current platform
+(including `pangu-system` and `gonggong-system` on `x86_64-linux`). The second
+builds just the desktop system. Neither activates it. For evaluation across all
+platforms without builds, use `nix flake check --no-build --all-systems`.
 
 The configured zsh aliases use `$FLAKE`, set from `mySystem.paths.repoRoot`:
 
@@ -26,7 +28,7 @@ The configured zsh aliases use `$FLAKE`, set from `mySystem.paths.repoRoot`:
 | `nfu` | Update inputs in the checkout |
 | `snuf` | Clean generations, keeping `mySystem.system.keepGenerations` |
 
-Both hosts run the `linuxPackages_latest` kernel; kernel changes take effect
+All hosts run the `linuxPackages_latest` kernel; kernel changes take effect
 after rebooting.
 
 ## Working on the config

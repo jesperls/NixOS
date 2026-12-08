@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -14,7 +14,7 @@
 
   home.stateVersion = "26.05";
 
-  programs.mpv.config.hwdec = lib.mkForce "v4l2m2m-copy,auto-safe"; # auto-safe skips V4L2 M2M (qcom_iris)
+  programs.mpv.config.hwdec = "v4l2m2m-copy,auto-safe"; # auto-safe skips V4L2 M2M (qcom_iris)
 
   programs.pangu.hyprland.preset.settings = {
     theme.animations.workspace_style = "slide";
@@ -40,11 +40,5 @@
         description = "Apps: Vesktop";
       }
     ];
-  };
-
-  programs.zsh.shellAliases = {
-    trash = "trash-put";
-    del = "trash-put";
-    yt-dlp = "noglob yt-dlp";
   };
 }

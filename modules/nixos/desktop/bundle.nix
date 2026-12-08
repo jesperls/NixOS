@@ -9,6 +9,7 @@
 
     ../services/audio.nix
     ../services/bluetooth.nix
+    ../programs/filemanager.nix
     ../programs/fonts.nix
   ];
 

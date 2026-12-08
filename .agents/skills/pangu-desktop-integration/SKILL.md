@@ -16,8 +16,8 @@ Read [docs/desktop.md](../../../docs/desktop.md) before modifying desktop integr
 
 | Concern | Owner | Path |
 | --- | --- | --- |
-| Monitors, scaling, HDR/VRR, workspace distribution | `nixos-config` | `hosts/pangu/monitors.nix`, `modules/home-manager/desktop/hyprland/settings.nix` |
-| Host app shortcuts (`SUPER+R/D/M`), mouse binds, default apps | `nixos-config` | `hosts/pangu/home.nix`, `modules/nixos/options/apps.nix` |
+| Monitors, scaling, HDR/VRR, workspace distribution | `nixos-config` | `hosts/{pangu,fuxi}/monitors.nix`, `modules/home-manager/desktop/hyprland/settings.nix` |
+| Host app shortcuts, mouse/touchpad/gesture binds, default apps | `nixos-config` | `hosts/{pangu,fuxi}/home.nix`, `modules/nixos/options/apps.nix` |
 | Static Nix theme presets & GTK/Qt/cursor packages | `nixos-config` | `modules/nixos/options/theme-presets.nix`, `modules/home-manager/desktop/theme.nix` |
 | Shell QML UI, services, macros, audio/wallpaper helpers, shaders | `Pangu-Shell` | `/home/jesperls/Source/Pangu-Shell/shell/`, `scripts/` |
 | Hyprland Lua hooks, layouts, binds, window rules | `Pangu-Shell` | `/home/jesperls/Source/Pangu-Shell/hyprland/pangu/`, `hyprland/defaults.nix` |
@@ -67,10 +67,11 @@ Read [docs/desktop.md](../../../docs/desktop.md) before modifying desktop integr
 
 When `mySystem.desktop.shell.enable = true`:
 - Pangu generates palettes via `matugen` and writes live exports to:
-  - `~/.cache/pangu/{gtk.css,kitty.conf,firefox.css}`
-  - `~/.config/qt{5,6}ct/colors/pangu.colors`
+  - `~/.cache/pangu/{gtk.css,kitty.conf,firefox.css,firefox-content.css}`
+  - `~/.config/qt{5,6}ct/colors/pangu.conf`
   - `~/.config/vesktop/themes/pangu.css`
-  - `~/.config/spicetify/Themes/Pangu/{color.ini,user.css}`
+  - `~/.config/luciole/colors.toml`
+  - (Pangu's Spicetify export is disabled in favor of static `spicetify-nix`.)
 - **Trap**: Do not emit static Home Manager color definitions that shadow Pangu's runtime includes when `osConfig.mySystem.desktop.shell.enable` is true (see `shellManaged` in [kitty.nix](../../../modules/home-manager/desktop/kitty.nix) and `shellPalette` in [theme.nix](../../../modules/home-manager/desktop/theme.nix)).
 
 ## 5. Mutable Shell Config & Live Debugging

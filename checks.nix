@@ -7,7 +7,13 @@
 
 let
   home = hosts.pangu.config.home-manager.users.${hosts.pangu.config.mySystem.user.username};
-  generatedLua = pkgs.writeText "generated.lua" home.xdg.configFile."hypr/pangu/generated.lua".text;
+  fuxiHome = hosts.fuxi.config.home-manager.users.${hosts.fuxi.config.mySystem.user.username};
+  generatedLua =
+    pkgs.writeText "pangu-generated.lua"
+      home.xdg.configFile."hypr/pangu/generated.lua".text;
+  fuxiGeneratedLua =
+    pkgs.writeText "fuxi-generated.lua"
+      fuxiHome.xdg.configFile."hypr/pangu/generated.lua".text;
   fontActivation = pkgs.writeText "flatpak-font-cache-activation" home.home.activation.clearFlatpakFontCache.data;
   systemHosts = lib.filterAttrs (
     _: host: host.pkgs.stdenv.hostPlatform.system == pkgs.stdenv.hostPlatform.system
@@ -27,6 +33,7 @@ lib.mapAttrs' (
     pkgs.runCommand "hyprland-generated-contract" { nativeBuildInputs = [ pkgs.lua ]; }
       ''
         lua ${inputs.pangu-shell.outPath}/tests/hyprland_contract.lua ${generatedLua}
+        lua ${inputs.pangu-shell.outPath}/tests/hyprland_contract.lua ${fuxiGeneratedLua}
         touch "$out"
       '';
 

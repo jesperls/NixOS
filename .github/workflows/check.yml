@@ -26,4 +26,5 @@ jobs:
           .#checks.x86_64-linux.desktop-contract
           .#checks.x86_64-linux.home-manager-backups
           .#checks.x86_64-linux.flatpak-font-cache
+          .#checks.x86_64-linux.steamvr-fix-1078
           .#checks.x86_64-linux.pufferpanel-lazymc-bridge

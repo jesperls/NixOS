@@ -48,6 +48,6 @@ nix build --no-link .#checks.x86_64-linux.pangu-system
 ```
 
 Use `--no-link` on ad-hoc `nix build` invocations so `result*` symlinks do not clutter the worktree.
-`nix flake check` evaluates and builds both host systems, Hyprland/Lua contracts, and backup/font-cache checks; the Pangu input gates on JS/Python tests, shader compilation, and `qmllint`.
+`nix flake check` evaluates and builds all checks for the current platform (including `pangu` and `gonggong` on `x86_64-linux`), Hyprland/Lua contracts for both `pangu` and `fuxi`, and backup/font-cache/SteamVR/lazymc checks; the Pangu input gates on JS/Python tests, shader compilation, and `qmllint`. Use `nix flake check --no-build --all-systems` to evaluate `fuxi` (`aarch64-linux`) as well.
 
 Building is not switching. Never run `snis`, `snus`, `snub`, or `nixos-rebuild switch` — activation is the user's call (unless the user directly asks to switch). Do not commit or push unless asked.

@@ -10,6 +10,7 @@
     ./kitty.nix
     ./shell.nix
     ./mpv.nix
+    ./apps.nix
 
     ../services/desktop-autostarts.nix
   ];

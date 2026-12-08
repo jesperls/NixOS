@@ -30,8 +30,7 @@
       };
       regionalLocale = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
-        default = null;
-        example = "sv_SE.UTF-8";
+        default = "sv_SE.UTF-8";
         description = "Locale for regional LC_* categories; null uses the system locale.";
       };
       timeZone = lib.mkOption {

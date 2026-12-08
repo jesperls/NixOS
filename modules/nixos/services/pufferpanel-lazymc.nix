@@ -92,13 +92,13 @@ in
     };
 
     publicAddress = lib.mkOption {
-      type = lib.types.nonEmptyStr;
+      type = lib.types.strMatching ".+:[0-9]+";
       default = "0.0.0.0:25565";
       description = "Public address and port players connect to.";
     };
 
     gateAddress = lib.mkOption {
-      type = lib.types.nonEmptyStr;
+      type = lib.types.strMatching ".+:[0-9]+";
       default = "127.0.0.1:25567";
       description = "Internal address lazymc listens on when allowedHostnames filtering is active.";
     };
@@ -116,7 +116,7 @@ in
     };
 
     serverAddress = lib.mkOption {
-      type = lib.types.nonEmptyStr;
+      type = lib.types.strMatching ".+:[0-9]+";
       default = "127.0.0.1:25566";
       description = "Internal address and port the Minecraft server listens on.";
     };
@@ -209,6 +209,11 @@ in
       {
         assertion = cfg.publicAddress != cfg.serverAddress;
         message = "mySystem.services.pufferpanelLazymc.publicAddress and serverAddress must differ.";
+      }
+      {
+        assertion =
+          !useGate || (cfg.gateAddress != cfg.publicAddress && cfg.gateAddress != cfg.serverAddress);
+        message = "mySystem.services.pufferpanelLazymc.gateAddress must differ from publicAddress and serverAddress.";
       }
     ];
 

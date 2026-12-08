@@ -309,13 +309,13 @@ in
     requires = [ "wireplumber.service" ];
     # PipeWire/WirePlumber are Type=simple; wait until the speaker sink exists and pin it at unity gain.
     serviceConfig.ExecStartPre = pkgs.writeShellScript "wait-for-slim7x-speaker" ''
-      for _ in $(seq 1 50); do
-        if ${pkgs.pipewire}/bin/pw-dump Node 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q 'alsa_output.platform-sound.HiFi__Speaker__sink'; then
-          RAW_ID=$(${pkgs.wireplumber}/bin/wpctl status | ${pkgs.gawk}/bin/awk '/Built-in Audio Speaker playback/{for(i=1;i<=NF;i++) if($i~/^[0-9]+\.$/){gsub(/\./,"",$i); print $i; exit}}')
-          [ -n "$RAW_ID" ] && ${pkgs.wireplumber}/bin/wpctl set-volume "$RAW_ID" 1.0 || true
+      for _ in $(${pkgs.coreutils}/bin/seq 1 50); do
+        RAW_ID=$(${pkgs.pipewire}/bin/pw-dump Node 2>/dev/null | ${pkgs.jq}/bin/jq -r 'first(.[] | select(.info.props."node.name" == "alsa_output.platform-sound.HiFi__Speaker__sink") | .id) // empty')
+        if [ -n "$RAW_ID" ]; then
+          ${pkgs.wireplumber}/bin/wpctl set-volume "$RAW_ID" 1.0 || true
           exit 0
         fi
-        sleep 0.2
+        ${pkgs.coreutils}/bin/sleep 0.2
       done
     '';
   };

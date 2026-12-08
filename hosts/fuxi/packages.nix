@@ -2,37 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    nixd
-    zed-editor
-    uv
-    nodejs
-    gcc
-    openjdk25
-    ncdu
-    _7zz
-    parted
-    yt-dlp
-    trash-cli
-    aria2
-    pwvucontrol
-    qpwgraph
-    overskride
-    audacity
-    obsidian
-    gnome-text-editor
-    gimp
-    prismlauncher
-    qbittorrent
     moonlight-qt
-    pear-desktop
-    papers
-    imv
-    evtest
-    helix
-    lazygit
-    herdr-desktop
-    nvme-cli
-    wget
     libcamera
     v4l-utils
     alsa-utils

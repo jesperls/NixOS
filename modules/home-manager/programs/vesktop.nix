@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, osConfig, ... }:
 
 {
   programs.vesktop = {
@@ -12,7 +12,7 @@
       customTitleBar = false;
       discordBranch = "stable";
       hardwareAcceleration = true;
-      hardwareVideoAcceleration = false; # nvidia-vaapi-driver stalls Chromium's VA-API video decoder.
+      hardwareVideoAcceleration = !osConfig.mySystem.hardware.nvidia.enable; # nvidia-vaapi-driver stalls Chromium's VA-API decoder.
       minimizeToTray = true;
       tray = true;
     };
@@ -23,7 +23,7 @@
         autoUpdate = true;
         autoUpdateNotification = false;
         notifyAboutUpdates = false;
-        enabledThemes = [ "pangu.css" ];
+        enabledThemes = lib.optional osConfig.mySystem.desktop.shell.enable "pangu.css";
         plugins = {
           AlwaysTrust.enabled = true;
           BetterGifPicker.enabled = true;

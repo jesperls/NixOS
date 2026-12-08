@@ -4,7 +4,7 @@
 
 | Change | Source |
 | --- | --- |
-| Monitors, scale and placement | [hosts/pangu/monitors.nix](../hosts/pangu/monitors.nix) |
+| Monitors, scale and placement | `hosts/<host>/monitors.nix` ([pangu](../hosts/pangu/monitors.nix), [fuxi](../hosts/fuxi/monitors.nix)) |
 | Boot splash and session greeter | [modules/nixos/desktop/boot.nix](../modules/nixos/desktop/boot.nix), [hyprland.nix](../modules/nixos/desktop/hyprland.nix) |
 | Input, layout defaults, tearing and default applications | `mySystem` options in the host configuration |
 | Keybindings, window rules and layout behaviour | Pangu `hyprland/pangu`, configured through the local Hyprland adapter |
@@ -31,7 +31,7 @@ separate when adding a setting.
 
 Home Manager selects fonts, cursor and GTK/Qt theme names. Pangu generates
 the desktop palette with matugen and writes toolkit/app exports (`~/.cache/pangu/{gtk.css,kitty.conf,firefox.css,firefox-content.css}`, `~/.config/qt{5,6}ct/colors/pangu.conf`, `~/.config/vesktop/themes/pangu.css`, `~/.config/luciole/colors.toml`; Pangu's Spicetify export is disabled in favor of static `spicetify-nix`). The managed GTK and Firefox stylesheets import
-their corresponding `~/.cache/pangu/` files; palette updates rewrite those cache files. Desktop hosts that import [filemanager.nix](../modules/nixos/programs/filemanager.nix) use [Luciole](https://github.com/noctalia-dev/luciole) as the default file manager, archive browser, and XDG `FileChooser` portal (`luciole` with `gtk` fallback).
+their corresponding `~/.cache/pangu/` files; palette updates rewrite those cache files. Desktop hosts get [filemanager.nix](../modules/nixos/programs/filemanager.nix) through the desktop bundle, using [Luciole](https://github.com/noctalia-dev/luciole) as the default file manager, archive browser, and XDG `FileChooser` portal (`luciole` with `gtk` fallback).
 
 ## Persistent settings
 

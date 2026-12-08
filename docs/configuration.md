@@ -16,11 +16,15 @@ network, SSH (including shared authorized public keys in
 [ssh.nix](../modules/nixos/core/ssh.nix)), user and performance policy,
 including the latest mainline kernel and realtime audio group membership when
 PipeWire is enabled. The
-[desktop bundle](../modules/nixos/desktop/bundle.nix) adds the graphical stack.
+[desktop bundle](../modules/nixos/desktop/bundle.nix) adds the graphical stack
+and Luciole file manager integration.
 Home Manager has corresponding [base](../modules/home-manager/bundle.nix) and
 [desktop](../modules/home-manager/desktop/bundle.nix) bundles, including GitHub
-CLI Git credential integration. Features needed
-by only some hosts are explicit imports in those hosts.
+CLI Git credential integration and shared desktop applications
+([apps.nix](../modules/home-manager/desktop/apps.nix)). Features needed
+by only some hosts (such as [lan-hosts.nix](../modules/nixos/core/lan-hosts.nix)
+or [gamemode.nix](../modules/nixos/programs/gamemode.nix)) are explicit imports
+in those hosts.
 
 Put reusable behaviour in `modules/nixos` or `modules/home-manager`. A short
 host-specific setting can use the upstream option directly in the host file;
@@ -81,8 +85,8 @@ The host will then have a `nixosConfigurations.<name>` output and a
 
 Run `nix fmt -- --ci` and `nix flake check` before considering a change ready.
 For desktop changes, also build `.#checks.x86_64-linux.pangu-system` explicitly.
-[checks.nix](../checks.nix) defines both system builds, monitor-generation and
-generated-Lua checks, Pangu's upstream Lua check, backup rotation, Flatpak
+[checks.nix](../checks.nix) defines per-architecture system builds (`pangu`, `gonggong`, and `fuxi`), monitor-generation and
+generated-Lua checks (validating both `pangu` and `fuxi`), Pangu's upstream Lua check, backup rotation, Flatpak
 font-cache invalidation, the `steamvr-fix-1078` patcher check, and the
 PufferPanel `lazymc` bridge check.
 
@@ -105,6 +109,6 @@ With zram enabled, boot disables zswap to avoid stacking compressed swap
 layers. Pangu's earlyoom policy acts below 5% available memory without waiting
 for disk swap to fill; the server retains the shared memory-and-swap policy.
 
-[GitHub CI](../.github/workflows/check.yml) checks formatting, evaluates the
-flake and builds the lightweight configuration checks.
-[Garnix](../garnix.yaml) builds all flake checks, including the systems.
+[GitHub CI](../.github/workflows/check.yml) checks formatting, evaluates all
+systems and builds the lightweight configuration checks.
+[Garnix](../garnix.yaml) builds `checks.x86_64-linux.*`, including `pangu-system` and `gonggong-system`.

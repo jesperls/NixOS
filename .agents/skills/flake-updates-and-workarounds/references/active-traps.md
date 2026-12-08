@@ -28,3 +28,10 @@ Do **not** delete these during cleanup passes unless the underlying hardware, ke
 - **Vesktop Vencord updates** (`modules/home-manager/programs/vesktop.nix`): Avoid `vencord.useSystem = true` with `autoUpdate = false`; Discord web rollouts frequently break older nixpkgs-pinned Vencord builds and render a blank window until Vencord updates.
 - **Emulator wrappers** (`pkgs/emulators.nix`):
   - `melonds` & `xemu`: `SDL_JOYSTICK_HIDAPI=0` avoids duplicate/broken controller input under SDL HIDAPI.
+
+## Snapdragon X Elite (`hosts/fuxi`, `aarch64-linux`)
+- **`qcom_iris` blacklist override** (`hosts/fuxi/hardware.nix`): `x1e-nixos-config` blacklists `qcom_iris` for kernel 6.19; override with `lib.mkForce (lib.optional config.networking.nftables.enable "ip_tables")` so `qcom_iris` loads on 7.x without wiping nftables's `ip_tables` blacklist.
+- **Spurious suspend wakeups** (`hosts/fuxi/hardware.nix`): Udev disables `power/wakeup` on the I2C touchpad (`1-002c`) and PCIe root ports (`0004:00:00.0`, `0006:00:00.0`) while keeping lid/power/keyboard wake.
+- **MPV V4L2 M2M decode** (`hosts/fuxi/home.nix`): Sets `programs.mpv.config.hwdec = "v4l2m2m-copy,auto-safe"` because `auto-safe` skips `qcom_iris` V4L2 M2M decoding.
+- **Yoga Slim 7x speaker DSP & UCM** (`hosts/fuxi/audio.nix`): Patches `alsa-ucm-conf` with `slim7xUcm` (`ALSA_CONFIG_UCM2`), runs a PipeWire `filter-chain` speaker DSP with `ExecStartPre` waiting on `pw-dump` for `alsa_output.platform-sound.HiFi__Speaker__sink` to pin unity gain.
+- **FEX-Emu binfmt & JIT** (`hosts/fuxi/fex.nix`): `wrapInterpreterInShell = false` is mandatory to preserve kernel `POCF` binfmt flags; `Multiblock=0` works around a FEX JIT instability on X1E.

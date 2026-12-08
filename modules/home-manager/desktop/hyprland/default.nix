@@ -77,6 +77,7 @@ in
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    portalPackage = null; # NixOS programs.hyprland already provides xdg-desktop-portal-hyprland.
     configType = "lua";
     settings = hyprlandConfig.settings;
     systemd.variables = lib.unique (

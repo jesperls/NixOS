@@ -8,6 +8,7 @@
 
     ../../modules/nixos/bundle.nix
     ../../modules/nixos/desktop/bundle.nix
+    ../../modules/nixos/core/lan-hosts.nix
 
     ../../modules/nixos/hardware/logitech.nix
     ../../modules/nixos/hardware/nvidia.nix
@@ -16,7 +17,6 @@
     ../../modules/nixos/hardware/vial.nix
     ../../modules/nixos/hardware/webcam.nix
 
-    ../../modules/nixos/programs/filemanager.nix
     ../../modules/nixos/programs/gaming.nix
 
     ../../modules/nixos/services/dlna.nix
@@ -26,26 +26,8 @@
   mySystem = {
     system = {
       hostName = "pangu";
-      regionalLocale = "sv_SE.UTF-8";
       autoLogin = true;
       passwordlessSudo = true;
-    };
-
-    network.hosts = {
-      nuwa = {
-        address = "192.168.1.49";
-        sshUser = "jesper";
-        sshTty = true;
-      };
-      oracle = {
-        address = "132.145.48.11";
-        sshUser = "ubuntu";
-      };
-      gonggong = {
-        address = "192.168.50.96";
-        sshUser = "jesperls";
-        sshTty = true;
-      };
     };
 
     network.allowedUDPPorts = [

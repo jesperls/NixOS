@@ -4,52 +4,22 @@
 }:
 {
   home.packages = with pkgs; [
-    nixd
     vscode
-    uv
-    nodejs
     rustup
-    gcc
-    openjdk25
-    ncdu
-    _7zz
-    parted
-    yt-dlp
-    trash-cli
-    aria2
     ratty
     mission-center
-    pwvucontrol
-    qpwgraph
-    overskride
-    audacity
     (reaper.override { jackLibrary = pipewire.jack; })
     scrcpy
-    obsidian
-    gnome-text-editor
-    gimp
     krita
-    prismlauncher
-    qbittorrent
     unrar
-    papers
-    imv
     umu-launcher
     protonplus
     (limo.override { withUnrar = true; })
     bs-manager
     wowup-cf
-    evtest
     dbeaver-bin
     alsa-scarlett-gui
-    helix
-    lazygit
-    pear-desktop
     phoronix-test-suite
-    zed-editor
-    herdr-desktop
-    nvme-cli
-    wget
     ungoogled-chromium
   ];
 }

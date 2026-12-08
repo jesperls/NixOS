@@ -2,7 +2,7 @@
 name: nix-module-workflow
 description: >-
   Guides adding, refactoring, and verifying NixOS modules, Home Manager modules,
-  host configurations (pangu and gonggong), mySystem options, Wayland user
+  host configurations (pangu, fuxi, and gonggong), mySystem options, Wayland user
   services, package overlays, and flake checks in nixos-config. Use when adding
   features, changing module options, editing host configs, or adding wrappers.
 ---
@@ -14,10 +14,10 @@ description: >-
 | Scope | Target Path | Rule |
 | --- | --- | --- |
 | Every NixOS host | `modules/nixos/bundle.nix` (`core/`, `performance/`, `users.nix`, `home-manager.nix`) | Shared boot, locale, networking, nix, zram/sysctl, realtime audio group |
-| Every desktop NixOS host | `modules/nixos/desktop/bundle.nix` | Graphics, Hyprland, Pangu system plumbing, desktop `nix-ld` libs, fonts, audio, bluetooth |
+| Every desktop NixOS host | `modules/nixos/desktop/bundle.nix` | Graphics, Hyprland, Pangu system plumbing, Luciole file manager, desktop `nix-ld` libs, fonts, audio, bluetooth |
 | Opt-in NixOS hardware/service/program | `modules/nixos/{hardware,programs,services}/<name>.nix` | Explicitly imported by hosts that need it; no `enable` boilerplate unless other modules query it |
 | Every Home Manager host | `modules/home-manager/bundle.nix` (`cli/`) | Zsh, Git + `gh` credential helper, SSH, CLI tools |
-| Every desktop Home Manager host | `modules/home-manager/desktop/bundle.nix` | Hyprland Lua adapter, Pangu HM module, GTK/Qt/Kitty/MPV/MIME/XDG, desktop autostarts |
+| Every desktop Home Manager host | `modules/home-manager/desktop/bundle.nix` | Hyprland Lua adapter, Pangu HM module, shared desktop apps/aliases, GTK/Qt/Kitty/MPV/MIME/XDG, desktop autostarts |
 | Opt-in Home Manager app/service | `modules/home-manager/{programs,services}/<name>.nix` | Imported in `hosts/<host>/home.nix` |
 | Cross-module shared options | `modules/nixos/options/*.nix` | `mySystem.*` options read by multiple NixOS/HM modules |
 | Package wrappers / build patches | `pkgs/default.nix`, `pkgs/emulators.nix`, `pkgs/<pkg>.nix` | Overlay packages and small helper derivations |

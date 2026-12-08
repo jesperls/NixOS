@@ -140,7 +140,7 @@ let
   };
 in
 {
-  boot.kernelModules = [ "ntsync" ];
+  imports = [ ../../modules/nixos/programs/gamemode.nix ];
 
   # Exact magic/mask from fex's binfmt.d; wrapInterpreterInShell must stay false for POCF binfmt flags.
   boot.binfmt.registrations = {
@@ -167,15 +167,6 @@ in
       matchCredentials = true;
       fixBinary = true;
       wrapInterpreterInShell = false;
-    };
-  };
-
-  programs.gamemode = {
-    enable = true;
-    settings.general = {
-      renice = 10;
-      ioprio = 0;
-      inhibit_screensaver = 1;
     };
   };
 
