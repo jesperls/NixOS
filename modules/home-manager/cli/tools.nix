@@ -13,6 +13,7 @@ let
 in
 {
   home.packages = with pkgs; [
+    antigravity-cli
     fd
     ripgrep
     yq

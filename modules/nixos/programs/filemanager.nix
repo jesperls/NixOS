@@ -1,20 +1,27 @@
 {
+  inputs,
   pkgs,
   ...
 }:
 
 {
-  programs.thunar = {
+  imports = [ inputs.luciole.nixosModules.default ];
+
+  programs.luciole = {
     enable = true;
-    plugins = with pkgs; [
-      thunar-archive-plugin
-      thunar-volman
+    package = pkgs.luciole;
+  };
+
+  xdg.portal = {
+    extraPortals = [ pkgs.luciole ];
+    config.common."org.freedesktop.impl.portal.FileChooser" = [
+      "luciole"
+      "gtk"
     ];
   };
 
-  environment.systemPackages = [ pkgs.file-roller ];
+  environment.systemPackages = [ pkgs.ffmpegthumbnailer ];
 
   services.gvfs.enable = true;
-  services.tumbler.enable = true;
   services.udisks2.enable = true;
 }

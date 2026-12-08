@@ -17,6 +17,7 @@ in
       kitty.enable = true;
       firefox.enable = true;
       spicetify.enable = false;
+      luciole.enable = true;
     };
   };
 }

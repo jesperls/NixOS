@@ -12,6 +12,7 @@
     ../../modules/nixos/hardware/logitech.nix
     ../../modules/nixos/hardware/nvidia.nix
     ../../modules/nixos/hardware/sensors.nix
+    ../../modules/nixos/hardware/steam-frame.nix
     ../../modules/nixos/hardware/vial.nix
     ../../modules/nixos/hardware/webcam.nix
 
@@ -47,6 +48,9 @@
       };
     };
 
+    network.allowedUDPPorts = [
+      27870
+    ];
     desktop.tearing.enable = true;
     desktop.layouts.centered.fullHeight = true;
     desktop.input.accelProfile = "flat";
@@ -65,6 +69,11 @@
     "k10temp"
     "nct6775"
   ];
+
+  boot.extraModprobeConfig = ''
+    # Set wireless regulatory domain at boot so 6 GHz channels are available
+    options cfg80211 ieee80211_regdom=SE
+  '';
 
   services.minidlna.settings = {
     friendly_name = "DLNA MEDIA";

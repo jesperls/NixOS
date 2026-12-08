@@ -84,7 +84,6 @@ in
             translucentApps = lib.mkOption {
               type = lib.types.listOf lib.types.str;
               default = [
-                "thunar"
                 "org.gnome.TextEditor"
               ];
               description = "Window classes that get the translucent opacity rule.";

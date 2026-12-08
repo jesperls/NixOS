@@ -58,7 +58,7 @@
   home.stateVersion = "26.05";
 
   programs.pangu = {
-    pets.enable = true;
+    pets.enable = false;
     hyprland.preset.settings = {
       binds.mouse_side_buttons = true;
       scratchpad = {
@@ -80,12 +80,6 @@
           key = "M";
           command = "easyeffects";
           description = "Apps: EasyEffects";
-        }
-        {
-          mods = "SUPER SHIFT";
-          key = "P";
-          command = "qs-vpets pen";
-          description = "Shell: Pokémon Sanctuary";
         }
       ];
     };

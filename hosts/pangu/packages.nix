@@ -28,6 +28,7 @@
     obsidian
     gnome-text-editor
     gimp
+    krita
     prismlauncher
     qbittorrent
     unrar
@@ -36,6 +37,7 @@
     umu-launcher
     protonplus
     (limo.override { withUnrar = true; })
+    bs-manager
     wowup-cf
     evtest
     dbeaver-bin

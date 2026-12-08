@@ -20,6 +20,11 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -55,6 +60,7 @@
 
       overlays = lib.composeManyExtensions [
         inputs.pangu-shell.overlays.default
+        inputs.luciole.overlays.default
         (import ./pkgs)
       ];
 
@@ -81,7 +87,11 @@
           pkgs = nixpkgs.legacyPackages.${system}.extend overlays;
         in
         {
-          inherit (pkgs) pangu ttf-phosphor-icons nix-add;
+          inherit (pkgs)
+            pangu
+            ttf-phosphor-icons
+            luciole
+            ;
         }
       );
 

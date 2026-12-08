@@ -71,7 +71,7 @@ in
         "org.freedesktop.impl.portal.AppChooser" = [
           "gtk"
         ];
-        "org.freedesktop.impl.portal.FileChooser" = [
+        "org.freedesktop.impl.portal.FileChooser" = lib.mkDefault [
           "gtk"
         ];
       };

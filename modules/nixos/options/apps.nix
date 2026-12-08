@@ -34,13 +34,13 @@ in
   options.mySystem.defaultApps = {
     terminal = mkApp "terminal emulator" "kitty" "kitty.desktop";
     browser = mkApp "web browser" "firefox" "firefox.desktop";
-    fileManager = mkApp "file manager" "thunar" "thunar.desktop";
+    fileManager = mkApp "file manager" "luciole" "dev.noctalia.luciole.desktop";
     editor = mkApp "code editor" "zeditor" "dev.zed.Zed.desktop";
 
     textEditor = mkHandler "plain text files" "org.gnome.TextEditor.desktop";
     imageViewer = mkHandler "image files" "imv.desktop";
     videoPlayer = mkHandler "video and audio files" "mpv.desktop";
     pdfViewer = mkHandler "PDF documents" "org.gnome.Papers.desktop";
-    archiveManager = mkHandler "archives" "org.gnome.FileRoller.desktop";
+    archiveManager = mkHandler "archives" "dev.noctalia.luciole.desktop";
   };
 }
