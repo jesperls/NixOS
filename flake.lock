@@ -127,11 +127,11 @@
         "qs-vpets": "qs-vpets"
       },
       "locked": {
-        "lastModified": 1796769324,
-        "narHash": "sha256-qIFkUa0nefi1v/O7Sv3/LfLV+bHXVbVKhtpXA1IRFEk=",
+        "lastModified": 1796769831,
+        "narHash": "sha256-DEpm1mcMhzNkL5sPzowLmdppgNwoXM9HIDNQvromS84=",
         "owner": "jesperls",
         "repo": "Pangu-Shell",
-        "rev": "bf1e8e9c5e032eebe61592c24bf2b322defb6a3d",
+        "rev": "5ce220b7f55f0526cda30932e4fae18fda4720f5",
         "type": "github"
       },
       "original": {
