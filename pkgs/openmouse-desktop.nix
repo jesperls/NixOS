@@ -12,6 +12,7 @@
   wayland,
   vulkan-loader,
   fontconfig,
+  libpulseaudio,
   curl,
 }:
 
@@ -23,15 +24,16 @@ let
     wayland
     vulkan-loader
     fontconfig
+    libpulseaudio
   ];
 in
 stdenv.mkDerivation rec {
   pname = "openmouse-desktop";
-  version = "1.9.1";
+  version = "1.10.1";
 
   src = fetchurl {
     url = "https://github.com/OpenMouse-Project/Desktop/releases/download/v${version}/openmouse-desktop-linux-x86_64.tar.gz";
-    hash = "sha256-Vcz+SkEben9si/eS2LHUshkKWI+ChVHG7Hkz2PbwtM0=";
+    hash = "sha256-mvCRYBWTrj+oqSrXlFo0c5doKLSNxC/okqGUGJPeG+A=";
   };
 
   nativeBuildInputs = [
@@ -45,6 +47,7 @@ stdenv.mkDerivation rec {
     systemdLibs
     libxcb
     libxkbcommon
+    libpulseaudio
   ];
 
   desktopItems = [
