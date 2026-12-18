@@ -1,7 +1,7 @@
 _: prev:
 {
   holo-realtek-firmware-toggles = prev.callPackage ./holo-realtek-firmware-toggles.nix { };
-  steamvr-fix-1078 = prev.callPackage ./steamvr-fix-1078.nix { };
+  openmouse-desktop = prev.callPackage ./openmouse-desktop.nix { };
   krita = prev.symlinkJoin {
     # Wayland/NVIDIA EGL probe (0x3009) and HM qt5ct plugin mismatch prevent launch
     name = "krita-wrapped";

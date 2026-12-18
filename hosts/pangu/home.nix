@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   osConfig,
   ...
 }:
@@ -21,33 +20,6 @@
 
     ./packages.nix
   ];
-
-  services.easyeffects = {
-    enable = true;
-    settings = {
-      Window = {
-        autostartOnLogin = false;
-        inputAutoloadingUsesFallback = false;
-      };
-      EffectsPipelines = {
-        processAllOutputs = true;
-        processAllInputs = true;
-      };
-      StreamOutputs.useDefaultOutputDevice = true;
-      StreamInputs.useDefaultInputDevice = true;
-    };
-  };
-
-  systemd.user.services.easyeffects = lib.mkIf config.services.easyeffects.enable (
-    (import ../../modules/home-manager/lib/autostart.nix).bindSession {
-      inherit lib;
-      extraAfter = [
-        "pipewire.service"
-        "wireplumber.service"
-      ];
-      service.RestartPreventExitStatus = 255; # Qt6 exits 255 when Wayland compositor closes
-    }
-  );
 
   programs.battlenet = {
     prefix = "${config.home.homeDirectory}/Games/battlenet";
@@ -77,8 +49,8 @@
         }
         {
           key = "M";
-          command = "easyeffects";
-          description = "Apps: EasyEffects";
+          command = "klang-gui";
+          description = "Apps: Klang";
         }
       ];
     };

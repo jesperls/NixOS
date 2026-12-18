@@ -30,8 +30,8 @@ Hyprland's `general` section, but write different keys. Keep those keys
 separate when adding a setting.
 
 Home Manager selects fonts, cursor and GTK/Qt theme names. Pangu generates
-the desktop palette with matugen and writes toolkit/app exports (`~/.cache/pangu/{gtk.css,kitty.conf,firefox.css,firefox-content.css}`, `~/.config/qt{5,6}ct/colors/pangu.conf`, `~/.config/vesktop/themes/pangu.css`, `~/.config/luciole/colors.toml`; Pangu's Spicetify export is disabled in favor of static `spicetify-nix`). The managed GTK and Firefox stylesheets import
-their corresponding `~/.cache/pangu/` files; palette updates rewrite those cache files. Desktop hosts get [filemanager.nix](../modules/nixos/programs/filemanager.nix) through the desktop bundle, using [Luciole](https://github.com/noctalia-dev/luciole) as the default file manager, archive browser, and XDG `FileChooser` portal (`luciole` with `gtk` fallback).
+the desktop palette with matugen and writes toolkit/app exports (`~/.cache/pangu/{gtk.css,kitty.conf,firefox.css,firefox-content.css}`, `~/.config/qt{5,6}ct/colors/pangu.conf`, `~/.config/vesktop/themes/pangu.css`, `~/.config/luciole/colors.toml`, `~/.config/klang/themes/pangu.toml`; Pangu's Spicetify export is disabled in favor of static `spicetify-nix`). The managed GTK and Firefox stylesheets import
+their corresponding `~/.cache/pangu/` files; palette updates rewrite those cache files. Desktop hosts get [filemanager.nix](../modules/nixos/programs/filemanager.nix) through the desktop bundle, using [Luciole](https://github.com/noctalia-dev/luciole) as the default file manager, archive browser, and XDG `FileChooser` portal (`luciole` with `gtk` fallback), and [klang.nix](../modules/home-manager/desktop/klang.nix) for the [Klang](https://github.com/flyewic/klang) PipeWire routing and inline DSP stack (`klangd`, `klang`, `klang-gui`), which Pangu talks to directly over `$XDG_RUNTIME_DIR/klang/{control,telemetry}.sock`.
 
 ## Persistent settings
 
@@ -105,7 +105,7 @@ nix develop -c bash scripts/rebake-shaders.sh
 
 Most external commands are pinned in the wrapper's `runtimeInputs`. Add new
 dependencies there. `nvidia-smi` comes from the system driver; optional
-EasyEffects and pywal integrations use the session PATH.
+Klang (`klang-gui`) and pywal integrations use the session PATH.
 
 ## Changing shell code
 

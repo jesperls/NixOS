@@ -18,6 +18,9 @@ in
       firefox.enable = true;
       spicetify.enable = false;
       luciole.enable = true;
+      klang.enable = true;
     };
   };
+
+  systemd.user.services.pangu.Unit.After = [ "klangd.service" ];
 }

@@ -20,7 +20,9 @@ PipeWire is enabled. The
 and Luciole file manager integration.
 Home Manager has corresponding [base](../modules/home-manager/bundle.nix) and
 [desktop](../modules/home-manager/desktop/bundle.nix) bundles, including GitHub
-CLI Git credential integration and shared desktop applications
+CLI Git credential integration, the [Klang](https://github.com/flyewic/klang)
+audio daemon/CLI/GUI stack ([klang.nix](../modules/home-manager/desktop/klang.nix)),
+and shared desktop applications
 ([apps.nix](../modules/home-manager/desktop/apps.nix)). Features needed
 by only some hosts (such as [lan-hosts.nix](../modules/nixos/core/lan-hosts.nix)
 or [gamemode.nix](../modules/nixos/programs/gamemode.nix)) are explicit imports
@@ -87,7 +89,7 @@ Run `nix fmt -- --ci` and `nix flake check` before considering a change ready.
 For desktop changes, also build `.#checks.x86_64-linux.pangu-system` explicitly.
 [checks.nix](../checks.nix) defines per-architecture system builds (`pangu`, `gonggong`, and `fuxi`), monitor-generation and
 generated-Lua checks (validating both `pangu` and `fuxi`), Pangu's upstream Lua check, backup rotation, Flatpak
-font-cache invalidation, the `steamvr-fix-1078` patcher check, and the
+font-cache invalidation, and the
 PufferPanel `lazymc` bridge check.
 
 The Pangu flake owns the shell tests and runtime-command check. Building Pangu

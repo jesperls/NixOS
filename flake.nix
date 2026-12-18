@@ -25,6 +25,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    klang = {
+      url = "github:flyewic/klang";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,6 +66,22 @@
       overlays = lib.composeManyExtensions [
         inputs.pangu-shell.overlays.default
         inputs.luciole.overlays.default
+        (
+          _: prev:
+          # upstream overlays.default requires rust-overlay on pkgs
+          let
+            klangPkgs = inputs.klang.packages.${prev.stdenv.hostPlatform.system};
+          in
+          {
+            inherit (klangPkgs)
+              klang
+              klangd
+              klang-gui
+              klang-control
+              klang-desktop
+              ;
+          }
+        )
         (import ./pkgs)
       ];
 
@@ -91,6 +112,9 @@
             pangu
             ttf-phosphor-icons
             luciole
+            klang
+            klangd
+            klang-gui
             ;
         }
       );

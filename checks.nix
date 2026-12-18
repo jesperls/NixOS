@@ -59,15 +59,6 @@ lib.mapAttrs' (
         touch "$out"
       '';
 
-  steamvr-fix-1078 =
-    pkgs.runCommand "steamvr-fix-1078-check" { nativeBuildInputs = [ pkgs.python3 ]; }
-      ''
-        python3 ${./tests/test_steamvr_fix_1078.py} ${
-          lib.getExe (pkgs.callPackage ./pkgs/steamvr-fix-1078.nix { })
-        }
-        touch "$out"
-      '';
-
   pufferpanel-lazymc-bridge =
     pkgs.runCommand "pufferpanel-lazymc-bridge-check"
       {

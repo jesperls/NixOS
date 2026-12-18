@@ -86,7 +86,6 @@ in
   environment.systemPackages = with pkgs; [
     lutris
     mangohud
-    steamvr-fix-1078
     wayvr
     winetricks
 
@@ -122,20 +121,5 @@ in
       RestartSec = 3;
       TimeoutStopSec = 5;
     };
-  };
-
-  systemd.user.services.steamvr-fix-1078 = {
-    description = "Re-apply SteamVR vrcompositor #1078 DestroyTexture fix";
-    wantedBy = [ "default.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.steamvr-fix-1078}/bin/steamvr-fix-1078 apply --auto";
-    };
-  };
-
-  systemd.user.paths.steamvr-fix-1078 = {
-    description = "Watch SteamVR vrcompositor updates for #1078 fix";
-    wantedBy = [ "default.target" ];
-    pathConfig.PathChanged = "%h/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor";
   };
 }

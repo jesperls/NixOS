@@ -10,8 +10,8 @@
     ../../modules/nixos/desktop/bundle.nix
     ../../modules/nixos/core/lan-hosts.nix
 
-    ../../modules/nixos/hardware/logitech.nix
     ../../modules/nixos/hardware/nvidia.nix
+    ../../modules/nixos/hardware/openmouse.nix
     ../../modules/nixos/hardware/sensors.nix
     ../../modules/nixos/hardware/steam-frame.nix
     ../../modules/nixos/hardware/vial.nix
@@ -47,6 +47,8 @@
     hardware.nvidia.enable = true;
   };
 
+  environment.sessionVariables.AQ_DRM_DEVICES = "/dev/dri/nvidia-card"; # Colon-free udev symlink keeps Aquamarine off the unused Radeon 610M iGPU.
+
   boot.kernelModules = [
     "k10temp"
     "nct6775"
@@ -74,6 +76,9 @@
   services.udev.packages = [
     (pkgs.writeTextDir "lib/udev/rules.d/70-nuphy.rules" ''
       SUBSYSTEM=="hidraw", ATTRS{idVendor}=="19f5", TAG+="uaccess"
+    '')
+    (pkgs.writeTextDir "lib/udev/rules.d/70-nvidia-drm-symlink.rules" ''
+      KERNEL=="card[0-9]*", KERNEL!="card*-*", KERNELS=="0000:01:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/nvidia-card"
     '')
   ];
 

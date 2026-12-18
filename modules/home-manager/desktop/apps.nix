@@ -14,8 +14,6 @@
     yt-dlp
     trash-cli
     aria2
-    pwvucontrol
-    qpwgraph
     overskride
     audacity
     obsidian

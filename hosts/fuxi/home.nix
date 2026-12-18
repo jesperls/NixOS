@@ -39,6 +39,11 @@
         command = "vesktop";
         description = "Apps: Vesktop";
       }
+      {
+        key = "M";
+        command = "klang-gui";
+        description = "Apps: Klang";
+      }
     ];
   };
 }
