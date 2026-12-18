@@ -20,13 +20,13 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    luciole = {
-      url = "github:noctalia-dev/luciole";
+    klang = {
+      url = "github:flyewic/klang";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    klang = {
-      url = "github:flyewic/klang";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -65,7 +65,6 @@
 
       overlays = lib.composeManyExtensions [
         inputs.pangu-shell.overlays.default
-        inputs.luciole.overlays.default
         (
           _: prev:
           # upstream overlays.default requires rust-overlay on pkgs
@@ -82,6 +81,9 @@
               ;
           }
         )
+        (_: prev: {
+          inherit (inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}) antigravity-cli;
+        })
         (import ./pkgs)
       ];
 
@@ -111,7 +113,6 @@
           inherit (pkgs)
             pangu
             ttf-phosphor-icons
-            luciole
             klang
             klangd
             klang-gui

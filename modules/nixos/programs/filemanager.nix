@@ -1,17 +1,9 @@
 {
-  inputs,
   pkgs,
   ...
 }:
 
 {
-  imports = [ inputs.luciole.nixosModules.default ];
-
-  programs.luciole = {
-    enable = true;
-    package = pkgs.luciole;
-  };
-
   xdg.portal = {
     extraPortals = [ pkgs.luciole ];
     config.common."org.freedesktop.impl.portal.FileChooser" = [
@@ -20,7 +12,10 @@
     ];
   };
 
-  environment.systemPackages = [ pkgs.ffmpegthumbnailer ];
+  environment.systemPackages = with pkgs; [
+    luciole
+    ffmpegthumbnailer
+  ];
 
   services.gvfs.enable = true;
   services.udisks2.enable = true;
