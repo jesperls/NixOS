@@ -10,7 +10,6 @@
     mission-center
     (reaper.override { jackLibrary = pipewire.jack; })
     scrcpy
-    krita
     unrar
     umu-launcher
     protonplus

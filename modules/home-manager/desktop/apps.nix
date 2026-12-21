@@ -19,6 +19,7 @@
     obsidian
     gnome-text-editor
     gimp
+    krita
     prismlauncher
     qbittorrent
     pear-desktop

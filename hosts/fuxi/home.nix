@@ -14,7 +14,7 @@
 
   home.stateVersion = "26.05";
 
-  programs.mpv.config.hwdec = "v4l2m2m-copy,auto-safe"; # auto-safe skips V4L2 M2M (qcom_iris)
+  programs.mpv.config.hwdec = "vaapi,v4l2m2m-copy,auto-safe"; # auto-safe skips Iris VA-API/V4L2 M2M
 
   programs.pangu.hyprland.preset.settings = {
     theme.animations.workspace_style = "slide";

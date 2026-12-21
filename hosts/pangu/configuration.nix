@@ -21,6 +21,7 @@
 
     ../../modules/nixos/services/dlna.nix
     ../../modules/nixos/services/sunshine.nix
+    ../../modules/nixos/services/tailscale.nix
   ];
 
   mySystem = {

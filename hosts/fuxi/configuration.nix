@@ -18,6 +18,7 @@
     ../../modules/nixos/bundle.nix
     ../../modules/nixos/desktop/bundle.nix
     ../../modules/nixos/core/lan-hosts.nix
+    ../../modules/nixos/services/tailscale.nix
   ];
 
   hardware.lenovo-yoga-slim7x.enable = true;

@@ -32,6 +32,11 @@ let
 
         substituteInPlace $out/share/alsa/ucm2/codecs/qcom-lpass/wsa-macro/four-speakers/init.conf \
           --replace-fail "Digital Volume' 84" "Digital Volume' 81"
+
+        # Slim 7x AudioReach topology requires 4-channel capture on VA_CODEC_DMA_TX_0 (2-ch returns -EINVAL).
+        substituteInPlace $out/share/alsa/ucm2/Qualcomm/x1e80100/Slim7x-HiFi.conf \
+          --replace-fail 'CapturePCM "hw:''${CardId},3"' 'CaptureChannels 4
+    		CapturePCM "hw:''${CardId},3"'
   '';
 
   ucmPath = "${slim7xUcm}/share/alsa/ucm2";
@@ -342,9 +347,24 @@ in
           { "node.name" = "~alsa_output\\.platform-sound\\..*Speaker.*"; }
         ];
         actions."update-props" = {
+          "media.class" = "Audio/Sink/Internal"; # Hide raw 4-ch sink from UIs; filter-chain targets it directly
           "api.alsa.disable-mixer" = true; # Keep WSA8845 PA gain locked at UCM 0 dB
           "api.alsa.soft-mixer" = true;
           "priority.session" = 500;
+        };
+      }
+      {
+        matches = [
+          { "node.name" = "~alsa_input\\.platform-sound\\..*Mic.*"; }
+        ];
+        actions."update-props" = {
+          # Route matched front stereo DMIC0/DMIC1 to FL/FR and mark unused slots AUX so stereo/mono apps don't attenuate.
+          "audio.position" = [
+            "FL"
+            "FR"
+            "AUX0"
+            "AUX1"
+          ];
         };
       }
     ];

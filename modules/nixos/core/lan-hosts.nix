@@ -16,5 +16,10 @@
       sshUser = "jesperls";
       sshTty = true;
     };
+    frame = {
+      address = "frame";
+      sshUser = "steamos";
+      sshTty = true;
+    };
   };
 }
